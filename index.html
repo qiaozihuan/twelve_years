@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0e2">
+  <meta name="description" content="学途十二载：从小学一年级到高考的 3D 成长模拟网页游戏。3D 浮空校园、全科课堂与随堂小测、课余生活、中考高考与结局，支持洛谷云剪贴板绑定与云存档。纯静态多文件项目，可直接上传到任意静态服务器。">
+  <title>学途十二载 · 3D 成长模拟｜小学到高考</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e76f51'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='900' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E途%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="学途十二载 首页">
+        <span class="brand-mark">途</span>
+        <span class="brand-text"><b>学途十二载</b><i>3D 成长模拟 · 小学到高考</i></span>
+      </a>
+      <div class="top-actions">
+        <div id="headerStatus" class="header-status" aria-live="polite"></div>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="切换音效" title="音效开关">🔊</button>
+        <button id="luoguBtn" class="luogu-btn" type="button" title="洛谷账号绑定与云存档"><span class="luo-ic">◈</span><span class="luo-btn-text"><b>绑定洛谷</b><i>云剪贴板</i></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ 3D 浮空校园 ============ -->
+    <section class="scene3d" id="scene3d" data-season="autumn" aria-label="3D 浮空校园">
+      <canvas id="campusCanvas" aria-hidden="true"></canvas>
+      <div class="scene-top">
+        <div class="scene-chips">
+          <span class="scene-chip stage-chip" id="stageChip">🎒 小学 · 一年级</span>
+          <span class="scene-chip" id="seasonChip">🍂 秋日开学</span>
+          <span class="scene-hint">拖动旋转 · 滚轮缩放 · 点击建筑或下方标签进入</span>
+        </div>
+        <div class="scene-ctrls">
+          <button type="button" class="scene-btn active" id="rotateToggle" title="自动旋转开关">⟳ 自动旋转</button>
+          <button type="button" class="scene-btn" id="resetView" title="重置 3D 视角">⌖ 重置视角</button>
+        </div>
+      </div>
+      <div id="zoneLabels" aria-hidden="true"></div>
+      <div id="avatarBubble" class="avatar-bubble" role="status" aria-live="polite"></div>
+      <div id="sceneFallback" class="scene-fallback">
+        <div class="fallback-card">
+          <div class="fallback-ic">🏫</div>
+          <h3>3D 校园暂时无法渲染</h3>
+          <p>当前浏览器没有可用的 WebGL（或已在设置里关闭硬件加速）。不影响继续游玩——点击下方按钮在各个校园地点之间切换吧。</p>
+        </div>
+      </div>
+      <div class="scene-bottom">
+        <div id="sceneZones" class="scene-zones" role="group" aria-label="校园地点快捷入口">
+          <button type="button" data-zone="classroom" class="zone-btn"><span>🏫</span>教室<small>学习</small></button>
+          <button type="button" data-zone="playground" class="zone-btn"><span>🏃</span>操场<small>运动</small></button>
+          <button type="button" data-zone="library" class="zone-btn"><span>📖</span>图书馆<small>阅读 · 科创</small></button>
+          <button type="button" data-zone="art" class="zone-btn"><span>🎨</span>艺术角<small>艺术 · 社交</small></button>
+          <button type="button" data-zone="home" class="zone-btn"><span>🏠</span>家<small>休息</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 学籍卡 + 年级成长轴 ============ -->
+    <section class="dash">
+      <aside id="studentPanel" class="student-panel" aria-label="学籍卡"></aside>
+      <div class="dash-main">
+        <section id="gradeTrack" class="grade-track" aria-label="12 年成长时间轴"></section>
+        <nav id="tabs" class="tabs" role="tablist" aria-label="功能分区"></nav>
+        <section id="view" class="view" aria-live="polite"></section>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <p><b>学途十二载</b> · 原创 3D 成长模拟 · 纯静态网页，可直接部署到任意静态服务器或 GitHub Pages。</p>
+      <p class="foot-small">内容为原创示例，用于学习规划与成长体验，不替代真实教材、考试大纲与专业建议。洛谷绑定通过公开只读接口读取公开云剪贴板，不会索取密码。</p>
+    </footer>
+  </main>
+
+  <!-- 覆盖层 -->
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="confettiRoot" class="confetti-root" aria-hidden="true"></div>
+  <div id="onboarding" class="onboarding" role="dialog" aria-modal="true" aria-label="新生入学"></div>
+
+  <!-- 脚本：本地 Three.js（无 CDN 依赖）→ 数据 → 3D 场景 → 洛谷 → 主逻辑 -->
+  <script src="vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/luogu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
